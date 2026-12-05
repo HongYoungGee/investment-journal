@@ -1,0 +1,347 @@
+---
+const featured = [
+  {
+    category: "EQUITY RESEARCH",
+    date: "CASE STUDY",
+    title: "삼성전자",
+    subtitle: "메모리 사이클과 AI 수요의 교차점",
+    summary: "실적의 방향보다 중요한 것은 이익 체력의 변화다. 업황, 경쟁력, 밸류에이션을 함께 살펴본다.",
+    ticker: "005930.KS",
+    tone: "blue",
+    read: "기업 분석"
+  },
+  {
+    category: "MACRO NOTE",
+    date: "CASE STUDY",
+    title: "엔화 약세",
+    subtitle: "환율의 방향을 바꾸는 변수들",
+    summary: "금리 차이와 정책 기대, 자금 흐름이 국내 자산과 글로벌 투자에 미치는 영향을 정리한다.",
+    ticker: "JPY / KRW",
+    tone: "sand",
+    read: "거시경제"
+  },
+  {
+    category: "INDUSTRY BRIEF",
+    date: "CASE STUDY",
+    title: "AI 인프라",
+    subtitle: "투자는 어디까지 이어질 수 있을까",
+    summary: "반도체부터 데이터센터까지, AI 투자 사이클의 수혜와 비용 부담을 구분해서 본다.",
+    ticker: "AI · SEMICONDUCTOR",
+    tone: "green",
+    read: "산업 분석"
+  }
+];
+
+const topics = [
+  { number: "01", title: "기업 분석", desc: "기업의 경쟁력과 실적, 가격을 함께 검토합니다.", tag: "EQUITY" },
+  { number: "02", title: "거시경제", desc: "금리·환율·유동성의 변화와 자산시장 영향을 추적합니다.", tag: "MACRO" },
+  { number: "03", title: "산업 리서치", desc: "산업 구조와 공급망, 성장 사이클을 살펴봅니다.", tag: "INDUSTRY" },
+  { number: "04", title: "AI 리서치", desc: "AI가 바꾸는 기술과 기업, 투자 기회를 기록합니다.", tag: "AI" }
+];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101923" />
+    <meta name="description" content="기업과 산업, 거시경제를 분석하고 투자 판단의 근거를 축적하는 개인 리서치 아카이브." />
+    <title>Investment Journal — Independent Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Investment Journal home">
+          <span class="brand-mark">IJ</span>
+          <span class="brand-name">INVESTMENT<span>JOURNAL</span></span>
+        </a>
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <a class="active" href="#latest">Research</a>
+          <a href="#topics">Topics</a>
+          <a href="#about">About</a>
+        </nav>
+        <a class="top-link" href="#latest">EXPLORE <span>↗</span></a>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT INVESTMENT RESEARCH</div>
+            <h1>Think clearly.<br /><em>Invest</em> with conviction.</h1>
+            <p class="hero-description">시장의 소음보다 중요한 것은 판단의 근거입니다.<br class="desktop-break" /> 기업과 산업, 거시경제를 분석하고 투자 아이디어의 흐름을 기록합니다.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#latest">리서치 둘러보기 <span>↗</span></a>
+              <a class="text-button" href="#about">이 아카이브에 대하여 <span>→</span></a>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Abstract market research illustration">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-core">
+              <span class="core-label">MARKET<br />PERSPECTIVE</span>
+              <span class="core-line"></span>
+              <span class="core-value">01<span>/</span>∞</span>
+            </div>
+            <div class="art-coordinate coord-a">37° 33' N</div>
+            <div class="art-coordinate coord-b">126° 58' E</div>
+            <div class="art-caption">OBSERVE · ANALYZE · DECIDE</div>
+            <svg class="chart-line" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+              <path d="M2 88 L45 76 L76 82 L112 42 L147 58 L181 29 L217 47 L253 19 L286 34 L322 9 L358 16" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M2 88 L45 76 L76 82 L112 42 L147 58 L181 29 L217 47 L253 19 L286 34 L322 9 L358 16 L358 110 L2 110 Z" fill="url(#fade)"/>
+              <defs><linearGradient id="fade" x1="180" y1="9" x2="180" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#D8B77A" stop-opacity=".22"/><stop offset="1" stop-color="#D8B77A" stop-opacity="0"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div class="hero-foot">
+            <span>PERSONAL RESEARCH ARCHIVE</span>
+            <span>SEOUL, KR <i>·</i> EST. 2026</span>
+          </div>
+        </section>
+
+        <section class="ticker-strip" aria-label="Research principles">
+          <span>LONG-TERM THINKING</span><b>✳</b><span>FACT-BASED ANALYSIS</span><b>✳</b><span>RISK FIRST</span><b>✳</b><span>CONTINUOUS LEARNING</span>
+        </section>
+
+        <section class="section latest-section" id="latest">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow dark-eyebrow">01 / THE NOTEBOOK</div>
+              <h2>Selected <em>research.</em></h2>
+              <p>시장을 바라보는 관점과 투자 아이디어를 정리한 기록</p>
+            </div>
+            <a class="section-link" href="#topics">ALL TOPICS <span>↗</span></a>
+          </div>
+
+          <div class="research-grid">
+            {featured.map((item, index) => (
+              <article class="research-card">
+                <div class:list={["card-visual", item.tone]}>
+                  <div class="visual-top"><span>{item.category}</span><span>0{index + 1}</span></div>
+                  <div class="visual-center">
+                    {index === 0 && <div class="chip-art"><span>SEMICONDUCTOR</span><strong>01</strong><i>MEMORY / LOGIC</i></div>}
+                    {index === 1 && <div class="yen-art"><span>¥</span><small>FX<br />WATCH</small></div>}
+                    {index === 2 && <div class="ai-art"><span>AI</span><i></i><i></i><i></i><small>INFRASTRUCTURE</small></div>}
+                  </div>
+                  <div class="visual-bottom"><span>{item.ticker}</span><span>{item.date}</span></div>
+                </div>
+                <div class="card-content">
+                  <div class="card-meta"><span>{item.read}</span><span>{item.date}</span></div>
+                  <h3>{item.title}</h3>
+                  <h4>{item.subtitle}</h4>
+                  <p>{item.summary}</p>
+                  <div class="card-footer"><span>PREVIEW CONCEPT</span><span class="arrow">↗</span></div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="preview-note">위 카드는 사이트 디자인을 위한 예시 콘텐츠입니다. 실제 분석 글이 등록되면 이 영역에 표시됩니다.</p>
+        </section>
+
+        <section class="quote-band">
+          <div class="quote-mark">“</div>
+          <p>좋은 투자는 예측의 정확도가 아니라<br /><em>판단 과정의 질</em>에서 시작된다.</p>
+          <span>AN INVESTMENT PRINCIPLE</span>
+        </section>
+
+        <section class="section topics-section" id="topics">
+          <div class="section-heading topics-heading">
+            <div>
+              <div class="eyebrow dark-eyebrow">02 / EXPLORE BY SUBJECT</div>
+              <h2>Research <em>fields.</em></h2>
+              <p>관심 있는 주제에서 분석의 흐름을 찾아보세요.</p>
+            </div>
+          </div>
+          <div class="topic-list">
+            {topics.map((topic) => (
+              <a class="topic-row" href="#latest">
+                <span class="topic-number">{topic.number}</span>
+                <span class="topic-main"><strong>{topic.title}</strong><small>{topic.desc}</small></span>
+                <span class="topic-tag">{topic.tag}</span>
+                <span class="topic-arrow">↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="about-section" id="about">
+          <div class="about-inner">
+            <div>
+              <div class="eyebrow">03 / ABOUT THIS JOURNAL</div>
+              <h2>Research first.<br /><em>Noise</em> less.</h2>
+            </div>
+            <div class="about-copy">
+              <p>Investment Journal은 개인의 투자 판단을 위한 리서치 아카이브입니다. 특정 종목의 매수·매도를 권유하기보다, 판단에 사용한 데이터와 가정, 리스크를 기록하는 데 목적이 있습니다.</p>
+              <p>분석은 하나의 결론으로 끝나지 않습니다. 시간이 지나 새로운 정보가 쌓이면 이전의 생각과 비교하고, 무엇을 맞혔고 무엇을 놓쳤는지 다시 살펴봅니다.</p>
+              <span class="signature">INDEPENDENT VIEW. EVIDENCE-LED.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark">IJ</span><span class="brand-name">INVESTMENT<span>JOURNAL</span></span></a>
+        <span>© 2026 INVESTMENT JOURNAL</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { scroll-behavior: smooth; }
+  :global(body) { margin: 0; background: #f4f3ef; color: #18232d; font-family: "DM Sans", "Noto Sans KR", sans-serif; -webkit-font-smoothing: antialiased; }
+  :global(a) { color: inherit; text-decoration: none; }
+  .site-shell { overflow: hidden; }
+  .topbar { height: 82px; padding: 0 max(6.2vw, 28px); display: flex; align-items: center; justify-content: space-between; background: #101923; color: #f4f3ef; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .brand { display: inline-flex; align-items: center; gap: 11px; }
+  .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #c7a873; color: #d7bc8c; font: 500 12px "DM Mono", monospace; letter-spacing: -1px; }
+  .brand-name { display: flex; flex-direction: column; font: 600 11px/1.15 "DM Sans", sans-serif; letter-spacing: 2.1px; }
+  .brand-name span { color: #aeb8c0; font-weight: 400; }
+  .main-nav { display: flex; gap: 38px; margin-left: 70px; }
+  .main-nav a { color: #9ba6af; font-size: 12px; transition: color .2s; }
+  .main-nav a:hover, .main-nav a.active { color: #f0d7a7; }
+  .top-link { font: 10px "DM Mono", monospace; letter-spacing: 1.3px; color: #d9c39e; }
+  .top-link span { margin-left: 8px; }
+  .hero { min-height: 590px; padding: 94px max(10vw, 32px) 28px; position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; background: #101923; color: #f4f3ef; }
+  .hero-copy { position: relative; z-index: 2; padding-bottom: 35px; }
+  .eyebrow { color: #c7a873; font: 10px "DM Mono", monospace; letter-spacing: 1.8px; }
+  .live-dot { display: inline-block; width: 6px; height: 6px; margin: 0 9px 1px 0; border-radius: 50%; background: #c7a873; box-shadow: 0 0 0 4px rgba(199,168,115,.12); }
+  h1 { margin: 27px 0 22px; font-size: clamp(48px, 5.3vw, 76px); line-height: 1.08; letter-spacing: -4.4px; font-weight: 500; }
+  h1 em, h2 em { color: #d5b984; font-family: Georgia, serif; font-weight: 400; }
+  .hero-description { color: #aeb8c0; font-size: 14px; line-height: 2; letter-spacing: -.2px; }
+  .hero-actions { display: flex; align-items: center; gap: 27px; margin-top: 35px; }
+  .primary-button { padding: 14px 18px; background: #d4b783; color: #14202a; font-size: 11px; font-weight: 700; }
+  .primary-button span { margin-left: 24px; }
+  .text-button { color: #c1c8cc; font-size: 11px; }
+  .text-button span { margin-left: 10px; color: #d4b783; }
+  .hero-art { height: 390px; position: relative; display: grid; place-items: center; color: #d3b47d; }
+  .art-orbit { position: absolute; width: 315px; height: 315px; border: 1px solid rgba(211,180,125,.2); border-radius: 50%; transform: rotate(-24deg) scaleY(.55); }
+  .orbit-two { width: 400px; height: 400px; transform: rotate(48deg) scaleY(.55); border-color: rgba(211,180,125,.12); }
+  .art-core { width: 190px; height: 190px; border: 1px solid rgba(211,180,125,.45); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle, rgba(211,180,125,.1), transparent 68%); z-index: 1; }
+  .core-label { color: #aeb8c0; font: 9px/1.6 "DM Mono", monospace; letter-spacing: 2px; text-align: center; }
+  .core-line { width: 25px; border-top: 1px solid #c7a873; margin: 13px 0; }
+  .core-value { font: 32px Georgia, serif; color: #ead7b4; }
+  .core-value span { color: #8b949c; font-size: 18px; }
+  .art-coordinate { position: absolute; color: #84909a; font: 9px "DM Mono", monospace; letter-spacing: 1px; }
+  .coord-a { top: 54px; right: 10px; }
+  .coord-b { bottom: 61px; left: 9px; }
+  .art-caption { position: absolute; bottom: 17px; font: 9px "DM Mono", monospace; letter-spacing: 2px; color: #89949d; }
+  .chart-line { position: absolute; width: 88%; bottom: 63px; opacity: .62; color: #d3b47d; }
+  .hero-foot { position: absolute; left: max(10vw, 32px); right: max(10vw, 32px); bottom: 25px; display: flex; justify-content: space-between; color: #73808a; font: 9px "DM Mono", monospace; letter-spacing: 1.2px; }
+  .hero-foot i { color: #c7a873; font-style: normal; }
+  .ticker-strip { min-height: 58px; display: flex; justify-content: center; align-items: center; gap: clamp(20px, 5vw, 72px); background: #d7c19b; color: #26313a; font: 9px "DM Mono", monospace; letter-spacing: 1.25px; }
+  .ticker-strip b { color: #8a6c3d; font-size: 12px; }
+  .section { max-width: 1180px; margin: 0 auto; padding: 112px 32px; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 42px; }
+  .dark-eyebrow { color: #92774d; }
+  h2 { margin: 17px 0 10px; font-size: clamp(38px, 4vw, 52px); line-height: 1.1; font-weight: 500; letter-spacing: -2.2px; }
+  h2 em { color: #9e8152; }
+  .section-heading p { margin: 0; color: #7a8388; font-size: 12px; }
+  .section-link { padding-bottom: 5px; color: #6f777b; font: 9px "DM Mono", monospace; letter-spacing: 1.2px; border-bottom: 1px solid #b5a17e; }
+  .section-link span { color: #92774d; margin-left: 15px; }
+  .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .research-card { background: #fff; border: 1px solid #e7e5df; transition: transform .25s, box-shadow .25s; }
+  .research-card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(31,39,43,.08); }
+  .card-visual { height: 205px; padding: 17px 19px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+  .card-visual:after { content: ""; position: absolute; width: 190px; height: 190px; right: -70px; top: 40px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+  .card-visual.blue { background: #20394c; color: #d5c39f; }
+  .card-visual.sand { background: #d9c9aa; color: #39434a; }
+  .card-visual.green { background: #344b48; color: #d8d4bc; }
+  .visual-top, .visual-bottom { display: flex; justify-content: space-between; position: relative; z-index: 1; font: 8px "DM Mono", monospace; letter-spacing: 1.1px; opacity: .8; }
+  .visual-center { position: absolute; inset: 40px 0 30px; display: grid; place-items: center; }
+  .chip-art { width: 125px; height: 104px; border: 1px solid rgba(220,205,170,.55); display: flex; flex-direction: column; justify-content: center; align-items: center; outline: 1px solid rgba(220,205,170,.2); outline-offset: 7px; }
+  .chip-art strong { font: 42px Georgia, serif; line-height: 1.05; }
+  .chip-art span, .chip-art i { font: 7px "DM Mono", monospace; letter-spacing: 1px; font-style: normal; }
+  .yen-art { display: flex; align-items: center; gap: 14px; }
+  .yen-art span { font: 94px Georgia, serif; line-height: 1; }
+  .yen-art small { font: 9px/1.5 "DM Mono", monospace; letter-spacing: 2px; }
+  .ai-art { width: 140px; height: 95px; display: flex; justify-content: center; align-items: center; gap: 7px; position: relative; }
+  .ai-art span { font: 55px Georgia, serif; letter-spacing: -7px; }
+  .ai-art i { height: 48px; width: 1px; background: #c6c6aa; transform: rotate(28deg); }
+  .ai-art i:nth-of-type(2) { height: 68px; }
+  .ai-art small { position: absolute; bottom: -12px; font: 7px "DM Mono", monospace; letter-spacing: 2px; }
+  .card-content { padding: 23px 22px 17px; }
+  .card-meta { display: flex; justify-content: space-between; color: #9a8a6e; font: 8px "DM Mono", monospace; letter-spacing: .9px; }
+  .card-content h3 { margin: 19px 0 3px; color: #1c2a35; font-size: 25px; font-weight: 600; letter-spacing: -1px; }
+  .card-content h4 { margin: 0; color: #53616a; font-size: 12px; font-weight: 500; }
+  .card-content p { min-height: 57px; margin: 16px 0 20px; color: #81898d; font-size: 11px; line-height: 1.8; word-break: keep-all; }
+  .card-footer { padding-top: 13px; display: flex; justify-content: space-between; border-top: 1px solid #eeece7; color: #a29b8d; font: 8px "DM Mono", monospace; letter-spacing: 1px; }
+  .arrow { color: #9d8152; font-size: 15px; }
+  .preview-note { margin: 18px 0 0; color: #9a9d9b; font-size: 10px; text-align: right; }
+  .quote-band { min-height: 300px; padding: 60px 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #e9e5dc; text-align: center; }
+  .quote-mark { height: 34px; color: #b79a68; font: 55px Georgia, serif; }
+  .quote-band p { margin: 14px 0 18px; color: #293640; font: 28px/1.55 Georgia, "Noto Sans KR", serif; letter-spacing: -.7px; }
+  .quote-band p em { color: #9b7c4d; }
+  .quote-band > span { color: #9a8b70; font: 8px "DM Mono", monospace; letter-spacing: 2px; }
+  .topics-section { padding-top: 115px; padding-bottom: 125px; }
+  .topics-heading { margin-bottom: 38px; }
+  .topic-list { border-top: 1px solid #d9d6ce; }
+  .topic-row { min-height: 92px; display: grid; grid-template-columns: 70px 1fr 170px 25px; align-items: center; border-bottom: 1px solid #d9d6ce; transition: padding .2s, background .2s; }
+  .topic-row:hover { padding: 0 14px; background: rgba(255,255,255,.55); }
+  .topic-number { color: #a58b60; font: 11px "DM Mono", monospace; }
+  .topic-main { display: flex; flex-direction: column; gap: 6px; }
+  .topic-main strong { color: #26333d; font-size: 16px; font-weight: 600; }
+  .topic-main small { color: #929896; font-size: 10px; }
+  .topic-tag { color: #9b8a6d; font: 9px "DM Mono", monospace; letter-spacing: 1px; }
+  .topic-arrow { color: #a58b60; font-size: 17px; }
+  .about-section { background: #14212b; color: #f0eee8; }
+  .about-inner { max-width: 1180px; margin: 0 auto; padding: 95px 32px 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+  .about-inner h2 { font-size: 52px; }
+  .about-inner h2 em { color: #d5b984; }
+  .about-copy p { color: #aeb8bd; font-size: 12px; line-height: 2.1; word-break: keep-all; }
+  .signature { display: inline-block; margin-top: 16px; color: #d0b583; font: 9px "DM Mono", monospace; letter-spacing: 1.5px; }
+  .footer { min-height: 94px; padding: 20px max(6.2vw, 28px); display: flex; align-items: center; justify-content: space-between; background: #0e1720; color: #7f8a92; }
+  .footer-brand .brand-mark { width: 29px; height: 29px; font-size: 10px; }
+  .footer-brand .brand-name { font-size: 9px; }
+  .footer > span, .footer > a:last-child { font: 8px "DM Mono", monospace; letter-spacing: 1px; }
+  .footer > a:last-child { color: #c8b18a; }
+  @media (max-width: 850px) {
+    .hero { padding-left: 7vw; padding-right: 7vw; grid-template-columns: 1fr .8fr; }
+    .hero-art { transform: scale(.8); margin-left: -25px; }
+    .research-grid { gap: 13px; }
+    .card-visual { height: 170px; }
+    .card-content { padding: 19px 16px 15px; }
+    .about-inner { gap: 45px; }
+  }
+  @media (max-width: 650px) {
+    .topbar { height: 70px; padding: 0 22px; }
+    .main-nav { gap: 17px; margin-left: auto; margin-right: 0; }
+    .main-nav a { font-size: 10px; }
+    .top-link { display: none; }
+    .brand { gap: 8px; }
+    .brand-mark { width: 30px; height: 30px; }
+    .brand-name { font-size: 9px; letter-spacing: 1.4px; }
+    .hero { min-height: 660px; padding: 78px 25px 60px; display: block; }
+    .hero-copy { padding-bottom: 0; }
+    h1 { font-size: clamp(48px, 13vw, 65px); letter-spacing: -3.5px; }
+    .hero-description { font-size: 12px; }
+    .desktop-break { display: none; }
+    .hero-art { height: 235px; margin: 12px auto 0; transform: scale(.72); transform-origin: center top; }
+    .hero-foot { left: 25px; right: 25px; bottom: 20px; font-size: 7px; }
+    .ticker-strip { min-height: 52px; gap: 13px; overflow: hidden; white-space: nowrap; font-size: 7px; }
+    .ticker-strip span:nth-of-type(4), .ticker-strip b:nth-of-type(3) { display: none; }
+    .section { padding: 78px 22px; }
+    .section-heading { align-items: start; }
+    .section-heading p { max-width: 260px; line-height: 1.7; }
+    .section-link { margin-top: 42px; white-space: nowrap; font-size: 7px; }
+    h2 { font-size: 40px; }
+    .research-grid { grid-template-columns: 1fr; gap: 18px; }
+    .card-visual { height: 190px; }
+    .card-content p { min-height: auto; }
+    .preview-note { text-align: left; line-height: 1.7; }
+    .quote-band { min-height: 250px; }
+    .quote-band p { font-size: 21px; }
+    .topics-section { padding-top: 78px; padding-bottom: 85px; }
+    .topic-row { min-height: 86px; grid-template-columns: 35px 1fr 80px 18px; }
+    .topic-main strong { font-size: 14px; }
+    .topic-main small { max-width: 225px; font-size: 9px; line-height: 1.6; }
+    .topic-tag { font-size: 7px; }
+    .about-inner { padding: 75px 23px; grid-template-columns: 1fr; gap: 22px; }
+    .about-inner h2 { font-size: 45px; }
+    .footer { padding: 20px 22px; flex-wrap: wrap; gap: 18px; }
+    .footer > span { order: 3; width: 100%; }
+  }
+</style>
