@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 const posts = await getCollection("research");
-const post = posts.find((item) => item.id === "samsung-electronics-2026-12-05.md");
+const post = posts.find((item) => item.id === "samsung-electronics-2026-12-05");
 if (!post) throw new Error("Samsung Electronics research article was not found.");
 const { Content } = await render(post);
 ---
@@ -11,8 +11,8 @@ const { Content } = await render(post);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{post.frontmatter.title} | Investment Journal</title>
-    <meta name="description" content={post.frontmatter.description} />
+    <title>{post.data.title} | Investment Journal</title>
+    <meta name="description" content={post.data.description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,12 +25,12 @@ const { Content } = await render(post);
       </header>
       <main>
         <div class="article-head">
-          <div class="meta"><span>{post.frontmatter.category}</span><i></i><time>{post.frontmatter.date}</time><i></i><span>{post.frontmatter.ticker}</span></div>
-          <h1>{post.frontmatter.title}</h1>
-          <p class="dek">{post.frontmatter.description}</p>
+          <div class="meta"><span>{post.data.category}</span><i></i><time>{post.data.date}</time><i></i><span>{post.data.ticker}</span></div>
+          <h1>{post.data.title}</h1>
+          <p class="dek">{post.data.description}</p>
           <div class="quote">
             <div class="quote-label">LATEST CLOSE <span>2026.12.04</span></div>
-            <div class="quote-main"><strong>{post.frontmatter.price}</strong><span>{post.frontmatter.change}</span></div>
+            <div class="quote-main"><strong>{post.data.price}</strong><span>{post.data.change}</span></div>
             <div class="quote-foot">삼성전자 · KRX: 005930 · 최근 거래일 종가</div>
           </div>
         </div>
