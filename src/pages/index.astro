@@ -1,217 +1,206 @@
 ---
+const posts = (await Astro.glob("../content/research/*.md"))
+  .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
 const categories = ["전체", "기업 분석", "산업 리서치", "거시경제", "AI·기술"];
-const articles = [];
+const base = import.meta.env.BASE_URL;
+const getSlug = (post) => post.file.split("/").pop().replace(/\.md$/, "");
+const featured = posts[0];
 ---
 <!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="기업, 산업, 거시경제와 기술에 관한 개인 투자 리서치 아카이브." />
-    <title>Investment Journal</title>
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="description" content="기업과 산업, 시장의 변화를 기록하는 개인 투자 리서치 아카이브." />
+    <title>Investment Journal — Independent Research</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="page">
-      <header class="header">
-        <a class="brand" href="/">Investment Journal<span>개인 투자 리서치 아카이브</span></a>
-        <span class="header-note">INDEPENDENT RESEARCH</span>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href={base}>INVESTMENT <span>JOURNAL</span></a>
+        <nav><a class="nav-active" href="#research">Research</a><a href="#about">About</a></nav>
       </header>
 
       <main>
-        <section class="intro">
-          <p class="eyebrow">INVESTMENT NOTES</p>
-          <h1>Investment Journal</h1>
-          <p class="description">기업과 산업, 시장의 변화를 기록하고 투자 판단의 근거를 쌓습니다.</p>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">INDEPENDENT INVESTMENT RESEARCH</p>
+            <h1>Think clearly.<br /><em>Invest with conviction.</em></h1>
+            <p class="intro">기업의 본질과 산업의 흐름을 분석하고,<br class="desktop" /> 투자 판단에 필요한 생각을 기록합니다.</p>
+          </div>
+          <div class="hero-index">
+            <span class="index-label">RESEARCH ARCHIVE</span>
+            <strong>{String(posts.length).padStart(2, "0")}</strong>
+            <span class="index-caption">PUBLISHED NOTES</span>
+            <div class="index-rule"></div>
+            <span class="index-caption">UPDATED · {posts[0]?.frontmatter.date || "—"}</span>
+          </div>
         </section>
 
-        <section class="library" aria-label="리서치 글 목록">
-          <div class="library-heading">
+        {featured && (
+          <section class="featured-wrap">
+            <div class="section-kicker"><span>FEATURED RESEARCH</span><span>01 / LATEST</span></div>
+            <a class="featured" href={base + "research/" + getSlug(featured)}>
+              <div class="featured-main">
+                <div class="feature-meta"><span>{featured.frontmatter.category}</span><i></i><time>{featured.frontmatter.date}</time></div>
+                <h2>{featured.frontmatter.title}</h2>
+                <p>{featured.frontmatter.description}</p>
+                <span class="read-link">READ THE ANALYSIS <b>↗</b></span>
+              </div>
+              <div class="featured-quote">
+                <span class="quote-label">LATEST CLOSE · {featured.frontmatter.ticker || "RESEARCH NOTE"}</span>
+                <strong>{featured.frontmatter.price || "Research"}</strong>
+                <span class="quote-change">{featured.frontmatter.change || ""}</span>
+                <div class="quote-bottom">기준일 {featured.frontmatter.date}</div>
+              </div>
+            </a>
+          </section>
+        )}
+
+        <section class="library" id="research">
+          <div class="library-top">
             <div>
-              <h2>리서치</h2>
-              <p>관심 있는 주제를 선택해 글을 찾아보세요.</p>
+              <p class="eyebrow">THE ARCHIVE</p>
+              <h2>Research Library</h2>
+              <p class="library-desc">주제별로 살펴보는 투자 리서치 노트</p>
             </div>
-            <label class="search">
-              <span aria-hidden="true">⌕</span>
-              <input id="search" type="search" placeholder="제목 또는 키워드 검색" autocomplete="off" />
-            </label>
+            <label class="search"><span>⌕</span><input id="search" type="search" placeholder="기업명, 키워드 검색" /></label>
           </div>
-
-          <nav class="filters" aria-label="카테고리 필터">
-            {categories.map((category, index) => (
-              <button class:list={["filter", { selected: index === 0 }]} type="button" data-category={category} aria-pressed={index === 0 ? "true" : "false"}>{category}</button>
-            ))}
-          </nav>
-
-          <div class="result-line">
-            <span id="current-category">전체 글</span>
-            <span id="result-count">{articles.length} ARTICLES</span>
+          <div class="library-controls">
+            <nav class="filters" aria-label="카테고리 필터">
+              {categories.map((category, i) => <button class:list={["filter", { active: i === 0 }]} type="button" data-category={category} aria-pressed={i === 0 ? "true" : "false"}>{category}</button>)}
+            </nav>
+            <span class="count" id="result-count">{posts.length} NOTES</span>
           </div>
-
-          <div id="article-list" class="article-list">
-            {articles.length ? articles.map((article) => (
-              <a class="article" href={article.href}>
-                <span class="article-category">{article.category}</span>
-                <span class="article-main">
-                  <strong>{article.title}</strong>
-                  <small>{article.description}</small>
-                </span>
-                <time>{article.date}</time>
+          <div class="article-list" id="article-list">
+            {posts.map((post) => (
+              <a class="article" href={base + "research/" + getSlug(post)} data-category={post.frontmatter.category} data-search={[post.frontmatter.title, post.frontmatter.description, post.frontmatter.category, ...(post.frontmatter.tags || [])].join(" ").toLowerCase()}>
+                <span class="article-date">{post.frontmatter.date}</span>
+                <span class="article-copy"><span class="article-category">{post.frontmatter.category}</span><strong>{post.frontmatter.title}</strong><small>{post.frontmatter.description}</small></span>
                 <span class="article-arrow">↗</span>
               </a>
-            )) : (
-              <div class="empty" id="empty-state">
-                <span class="empty-mark">—</span>
-                <strong>아직 등록된 리서치가 없습니다.</strong>
-                <p>새 글을 추가하면 이곳에 최신순으로 표시됩니다.</p>
-              </div>
-            )}
+            ))}
+            <div class="no-results" id="no-results" hidden>검색 결과가 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</div>
           </div>
         </section>
       </main>
 
-      <footer class="footer">
-        <span>INVESTMENT JOURNAL</span>
-        <span>개인적인 기록과 분석을 위한 공간입니다.</span>
+      <footer id="about">
+        <a class="brand footer-brand" href={base}>INVESTMENT <span>JOURNAL</span></a>
+        <p>Independent thinking, documented over time.</p>
+        <span>© 2026 INVESTMENT JOURNAL</span>
       </footer>
     </div>
-
     <script>
-      const filters = [...document.querySelectorAll(".filter")];
-      const searchInput = document.querySelector("#search");
-      const currentCategory = document.querySelector("#current-category");
-      const resultCount = document.querySelector("#result-count");
-      const articleList = document.querySelector("#article-list");
-      const emptyState = document.querySelector("#empty-state");
-      const articles = [];
+      const filterButtons = [...document.querySelectorAll(".filter")];
+      const search = document.querySelector("#search");
+      const articles = [...document.querySelectorAll(".article")];
+      const count = document.querySelector("#result-count");
+      const noResults = document.querySelector("#no-results");
+      let category = "전체";
 
-      let activeCategory = "전체";
-
-      function render() {
-        const keyword = searchInput.value.trim().toLocaleLowerCase();
-        const visible = articles.filter((article) => {
-          const categoryMatch = activeCategory === "전체" || article.category === activeCategory;
-          const text = [article.title, article.description, article.category, ...(article.tags || [])].join(" ").toLocaleLowerCase();
-          return categoryMatch && text.includes(keyword);
+      function updateList() {
+        const term = search.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+        articles.forEach((article) => {
+          const matchesCategory = category === "전체" || article.dataset.category === category;
+          const matchesTerm = article.dataset.search.includes(term);
+          const visible = matchesCategory && matchesTerm;
+          article.hidden = !visible;
+          if (visible) visibleCount += 1;
         });
-
-        currentCategory.textContent = activeCategory === "전체" ? "전체 글" : activeCategory;
-        resultCount.textContent = visible.length + " ARTICLES";
-        articleList.querySelectorAll(".article").forEach((node) => node.remove());
-
-        if (visible.length === 0) {
-          if (!articleList.contains(emptyState)) articleList.append(emptyState);
-          emptyState.querySelector("strong").textContent = keyword
-            ? "검색 결과가 없습니다."
-            : "아직 등록된 리서치가 없습니다.";
-          emptyState.querySelector("p").textContent = keyword
-            ? "다른 키워드나 카테고리로 검색해 보세요."
-            : "새 글을 추가하면 이곳에 최신순으로 표시됩니다.";
-          return;
-        }
-
-        emptyState?.remove();
-        visible.forEach((article) => {
-          const link = document.createElement("a");
-          link.className = "article";
-          link.href = article.href;
-          const category = document.createElement("span");
-          category.className = "article-category";
-          category.textContent = article.category;
-          const main = document.createElement("span");
-          main.className = "article-main";
-          const title = document.createElement("strong");
-          title.textContent = article.title;
-          const description = document.createElement("small");
-          description.textContent = article.description || "";
-          main.append(title, description);
-          const date = document.createElement("time");
-          date.textContent = article.date || "";
-          const arrow = document.createElement("span");
-          arrow.className = "article-arrow";
-          arrow.textContent = "↗";
-          link.append(category, main, date, arrow);
-          articleList.append(link);
-        });
+        count.textContent = visibleCount + " NOTES";
+        noResults.hidden = visibleCount !== 0;
       }
 
-      filters.forEach((button) => {
-        button.addEventListener("click", () => {
-          activeCategory = button.dataset.category;
-          filters.forEach((item) => {
-            const selected = item === button;
-            item.classList.toggle("selected", selected);
-            item.setAttribute("aria-pressed", String(selected));
-          });
-          render();
+      filterButtons.forEach((button) => button.addEventListener("click", () => {
+        category = button.dataset.category;
+        filterButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
         });
-      });
-      searchInput.addEventListener("input", render);
+        updateList();
+      }));
+      search.addEventListener("input", updateList);
     </script>
   </body>
 </html>
-
 <style>
-  :global(*) { box-sizing: border-box; }
-  :global(html) { scroll-behavior: smooth; }
-  :global(body) { margin: 0; background: #fff; color: #20252a; font-family: "Noto Sans KR", sans-serif; -webkit-font-smoothing: antialiased; }
-  :global(a) { color: inherit; text-decoration: none; }
-  .page { min-height: 100vh; max-width: 1120px; margin: 0 auto; padding: 0 44px; }
-  .header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e9eaeb; }
-  .brand { display: flex; flex-direction: column; gap: 3px; font-size: 16px; font-weight: 700; letter-spacing: -.5px; }
-  .brand span { color: #92989d; font-size: 10px; font-weight: 400; letter-spacing: 0; }
-  .header-note, .eyebrow, .result-line, .article-category, .footer > span:first-child { font-family: "DM Mono", monospace; letter-spacing: .8px; }
-  .header-note { color: #92989d; font-size: 9px; }
-  .intro { padding: 76px 0 68px; border-bottom: 1px solid #e9eaeb; }
-  .eyebrow { margin: 0 0 17px; color: #8b795c; font-size: 10px; }
-  h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.2; font-weight: 600; letter-spacing: -2px; }
-  .description { margin: 17px 0 0; color: #737b81; font-size: 13px; line-height: 1.8; }
-  .library { padding: 54px 0 100px; }
-  .library-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-  h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.7px; }
-  .library-heading p { margin: 8px 0 0; color: #92989d; font-size: 11px; }
-  .search { width: 260px; height: 38px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid #e3e5e7; border-radius: 3px; color: #92989d; }
-  .search span { font-size: 21px; line-height: 1; }
-  .search input { width: 100%; border: 0; outline: 0; color: #30373c; background: transparent; font: inherit; font-size: 11px; }
-  .search input::placeholder { color: #a4aaae; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; padding-bottom: 20px; border-bottom: 1px solid #e9eaeb; }
-  .filter { padding: 8px 14px; border: 1px solid #e5e7e8; border-radius: 2px; background: #fff; color: #737b81; font: inherit; font-size: 11px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-  .filter:hover { border-color: #aeb4b8; color: #252b30; }
-  .filter.selected { border-color: #27343c; background: #27343c; color: #fff; }
-  .result-line { display: flex; justify-content: space-between; padding: 19px 0 8px; color: #858d92; font-size: 9px; }
-  .article-list { border-top: 1px solid #e9eaeb; }
-  .article { min-height: 94px; display: grid; grid-template-columns: 125px 1fr 105px 20px; align-items: center; gap: 15px; border-bottom: 1px solid #e9eaeb; transition: background .15s; }
-  .article:hover { background: #fafafa; }
-  .article-category { color: #8b795c; font-size: 9px; }
-  .article-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .article-main strong { overflow: hidden; color: #2c3338; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-  .article-main small { overflow: hidden; color: #92989d; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-  .article time { color: #9da3a7; font: 10px "DM Mono", monospace; text-align: right; }
-  .article-arrow { color: #9b8867; font-size: 14px; text-align: right; }
-  .empty { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .empty-mark { margin-bottom: 15px; color: #b4a58b; font: 22px "DM Mono", monospace; }
-  .empty strong { color: #535c62; font-size: 13px; font-weight: 500; }
-  .empty p { margin: 8px 0 0; color: #a0a6aa; font-size: 11px; }
-  .footer { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid #e9eaeb; color: #a0a6aa; font-size: 10px; }
-  .footer > span:first-child { color: #737b81; font-size: 9px; }
-  @media (max-width: 650px) {
-    .page { padding: 0 21px; }
-    .header { height: 70px; }
-    .intro { padding: 57px 0 48px; }
-    .description { font-size: 12px; }
-    .library { padding: 42px 0 70px; }
-    .library-heading { align-items: stretch; flex-direction: column; gap: 18px; }
-    .search { width: 100%; }
-    .filters { gap: 6px; margin-top: 24px; }
-    .filter { padding: 7px 10px; font-size: 10px; }
-    .article { min-height: 88px; grid-template-columns: 1fr 25px; gap: 5px 12px; padding: 13px 0; }
-    .article-category { grid-column: 1; grid-row: 1; }
-    .article-main { grid-column: 1; grid-row: 2; }
-    .article time { grid-column: 1; grid-row: 3; text-align: left; font-size: 9px; }
-    .article-arrow { grid-column: 2; grid-row: 1 / span 3; }
-    .footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; gap: 7px; }
+  :global(*){box-sizing:border-box}
+  :global(html){scroll-behavior:smooth}
+  :global(body){margin:0;background:#f7f7f5;color:#222b31;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+  :global(a){color:inherit;text-decoration:none}
+  .shell{max-width:1240px;margin:0 auto;padding:0 54px}
+  .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e3df}
+  .brand{font:500 12px "DM Mono",monospace;letter-spacing:1.5px;color:#25343d}
+  .brand span{color:#9b8660}
+  .topbar nav{display:flex;gap:30px}
+  .topbar nav a{font-size:11px;color:#858d8e}
+  .topbar nav .nav-active{color:#28363e}
+  .hero{min-height:370px;display:flex;align-items:center;justify-content:space-between;gap:40px;border-bottom:1px solid #e2e3df}
+  .hero-copy{padding:62px 0}
+  .eyebrow,.section-kicker,.index-label,.index-caption,.feature-meta,.quote-label,.read-link,.count,.article-date,footer>span:last-child{font-family:"DM Mono",monospace;letter-spacing:.8px}
+  .eyebrow{margin:0 0 22px;color:#9b8660;font-size:9px}
+  h1{margin:0;font-size:clamp(39px,6vw,62px);line-height:1.16;letter-spacing:-2.8px;font-weight:600}
+  h1 em{color:#8e8069;font-style:normal}
+  .intro{margin:21px 0 0;color:#7c8588;font-size:13px;line-height:1.9}
+  .hero-index{width:205px;flex-shrink:0;padding:23px 0 20px 28px;border-left:1px solid #dedfd9}
+  .index-label,.index-caption{display:block;color:#969d9c;font-size:8px}
+  .hero-index strong{display:block;margin:15px 0 0;color:#283840;font:400 52px "DM Mono",monospace;letter-spacing:-3px}
+  .index-rule{height:1px;margin:22px 0 15px;background:#dedfd9}
+  .featured-wrap{padding:42px 0 62px}
+  .section-kicker{display:flex;justify-content:space-between;margin-bottom:13px;color:#8b9291;font-size:9px}
+  .featured{min-height:200px;display:grid;grid-template-columns:1fr 265px;background:#253640;color:#fff;border-radius:3px;overflow:hidden;transition:transform .2s}
+  .featured:hover{transform:translateY(-2px)}
+  .featured-main{padding:28px 34px}
+  .feature-meta{display:flex;align-items:center;gap:10px;color:#b9c3c4;font-size:9px}
+  .feature-meta span{color:#d3bd94}
+  .feature-meta i{width:3px;height:3px;border-radius:50%;background:#819095}
+  .featured h2{margin:18px 0 8px;font-size:25px;letter-spacing:-.8px;font-weight:600}
+  .featured-main p{max-width:600px;margin:0;color:#bdc7c8;font-size:11px;line-height:1.8}
+  .read-link{display:inline-block;margin-top:24px;color:#d4c09b;font-size:8px}
+  .read-link b{margin-left:7px;font-size:13px}
+  .featured-quote{display:flex;flex-direction:column;justify-content:center;padding:28px 27px;background:#1d2c35;border-left:1px solid #43515a}
+  .quote-label{color:#aab6b7;font-size:8px}
+  .featured-quote strong{margin-top:14px;font-size:27px;letter-spacing:-.8px}
+  .quote-change{margin-top:2px;color:#f09c8c;font:12px "DM Mono",monospace}
+  .quote-bottom{margin-top:24px;padding-top:12px;border-top:1px solid #43515a;color:#9eaaab;font-size:9px}
+  .library{padding:25px 0 100px}
+  .library-top{display:flex;justify-content:space-between;align-items:end;gap:25px}
+  .library-top .eyebrow{margin-bottom:10px}
+  .library-top h2{margin:0;font-size:26px;letter-spacing:-1px;font-weight:600}
+  .library-desc{margin:8px 0 0;color:#8a9292;font-size:11px}
+  .search{width:250px;height:38px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #dedfdb;border-radius:3px;color:#8a9292;background:#fbfbf9}
+  .search span{font-size:21px}
+  .search input{width:100%;border:0;outline:0;background:transparent;font:11px "Noto Sans KR",sans-serif;color:#28343a}
+  .search input::placeholder{color:#a3aaa8}
+  .library-controls{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-bottom:13px;border-bottom:1px solid #dfe1dc}
+  .filters{display:flex;flex-wrap:wrap;gap:7px}
+  .filter{padding:7px 12px;border:1px solid transparent;border-radius:2px;background:transparent;color:#828b8c;font:11px "Noto Sans KR",sans-serif;cursor:pointer}
+  .filter:hover{color:#27363e}
+  .filter.active{border-color:#283943;background:#283943;color:#fff}
+  .count{color:#9aa09e;font-size:8px;white-space:nowrap}
+  .article-list{border-bottom:1px solid #dfe1dc}
+  .article{display:grid;grid-template-columns:125px 1fr 24px;align-items:center;gap:20px;min-height:112px;padding:18px 5px;border-bottom:1px solid #e5e6e2;transition:background .15s}
+  .article:hover{background:#f0f0ec}
+  .article[hidden]{display:none}
+  .article-date{align-self:start;padding-top:4px;color:#9ba19f;font-size:9px}
+  .article-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .article-category{color:#9a835d;font-size:9px}
+  .article-copy strong{color:#2a3439;font-size:15px;font-weight:600}
+  .article-copy small{color:#899191;font-size:10px;line-height:1.6}
+  .article-arrow{color:#9c8966;font-size:16px;text-align:right}
+  .no-results{padding:60px 15px;text-align:center;color:#929a98;font-size:12px}
+  footer{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #e2e3df}
+  .footer-brand{font-size:10px}
+  footer p{color:#9ba19f;font-size:10px}
+  footer>span:last-child{color:#a1a7a4;font-size:8px}
+  @media(max-width:720px){
+    .shell{padding:0 22px}.topbar{height:70px}.hero{min-height:0;align-items:flex-start;flex-direction:column;gap:0;padding:55px 0 30px}.hero-copy{padding:0}.hero-index{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:30px;padding:15px 0 0;border-left:0;border-top:1px solid #dedfd9}.hero-index strong{grid-column:2;grid-row:1 / span 2;margin:0;font-size:34px}.index-label{align-self:end}.index-caption:last-child{grid-column:1}.index-rule{display:none}.featured{grid-template-columns:1fr}.featured-main{padding:24px}.featured-quote{padding:19px 24px;border-left:0;border-top:1px solid #43515a}.featured-quote strong{font-size:23px}.quote-bottom{margin-top:12px}.library-top{align-items:stretch;flex-direction:column}.search{width:100%}.library-controls{align-items:flex-start;gap:12px;flex-direction:column}.filters{gap:3px}.filter{padding:7px 9px;font-size:10px}.article{grid-template-columns:1fr 20px;gap:6px 12px;padding:17px 3px}.article-date{grid-column:1;grid-row:1}.article-copy{grid-column:1;grid-row:2}.article-arrow{grid-column:2;grid-row:1 / span 2}footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:20px 0;gap:7px}footer p{margin:0}
   }
 </style>
