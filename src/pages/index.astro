@@ -46,7 +46,7 @@ const featured = posts[0];
         {featured && (
           <section class="featured-wrap">
             <div class="section-kicker"><span>FEATURED RESEARCH</span><span>01 / LATEST</span></div>
-            <a class="featured" href={base + "research/" + getSlug(featured)}>
+            <a class="featured" href={base + "research/" + getSlug(featured) + "/"}>
               <div class="featured-main">
                 <div class="feature-meta"><span>{featured.data.category}</span><i></i><time>{featured.data.date}</time></div>
                 <h2>{featured.data.title}</h2>
@@ -80,7 +80,7 @@ const featured = posts[0];
           </div>
           <div class="article-list" id="article-list">
             {posts.map((post) => (
-              <a class="article" href={base + "research/" + getSlug(post)} data-category={post.data.category} data-search={[post.data.title, post.data.description, post.data.category, ...(post.data.tags || [])].join(" ").toLowerCase()}>
+              <a class="article" href={base + "research/" + getSlug(post) + "/"} data-category={post.data.category} data-search={[post.data.title, post.data.description, post.data.category, ...(post.data.tags || [])].join(" ").toLowerCase()}>
                 <span class="article-date">{post.data.date}</span>
                 <span class="article-copy"><span class="article-category">{post.data.category}</span><strong>{post.data.title}</strong><small>{post.data.description}</small></span>
                 <span class="article-arrow">↗</span>
