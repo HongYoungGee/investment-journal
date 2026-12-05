@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 
 const posts = await getCollection("research");
-const post = posts.find((item) => item.id === "samsung-electronics-2026-12-05");
+const post = posts.find((item) => item.data.title === "삼성전자 주가 분석");
 if (!post) throw new Error("Samsung Electronics research article was not found.");
 const { Content } = await render(post);
 ---
