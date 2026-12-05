@@ -1,7 +1,10 @@
 ---
-const posts = await Astro.glob("../../content/research/*.md");
-const post = posts.find((item) => item.frontmatter.date === "2026-12-05");
-const { Content } = await post.render();
+import { getCollection, render } from "astro:content";
+
+const posts = await getCollection("research");
+const post = posts.find((item) => item.id === "samsung-electronics-2026-12-05.md");
+if (!post) throw new Error("Samsung Electronics research article was not found.");
+const { Content } = await render(post);
 ---
 <!doctype html>
 <html lang="ko">
