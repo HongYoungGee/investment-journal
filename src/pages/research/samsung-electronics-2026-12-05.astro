@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
+const base = import.meta.env.BASE_URL;
 const posts = await getCollection("research");
 const post = posts.find((item) => item.data.title === "삼성전자 주가 분석");
 if (!post) throw new Error("Samsung Electronics research article was not found.");
@@ -20,7 +21,7 @@ const { Content } = await render(post);
   <body>
     <div class="shell">
       <header class="topbar">
-        <a class="brand" href="/investment-journal/">INVESTMENT JOURNAL</a>
+        <a class="brand" href={base}>INVESTMENT JOURNAL</a>
         <a class="back" href="/investment-journal/">← 모든 리서치</a>
       </header>
       <main>
