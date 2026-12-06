@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 
 const posts = (await getCollection("research"))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
-const categories = ["전체", "기업 분석", "산업 리서치", "거시경제", "AI·기술"];
+const categories = ["전체", "기업 분석", "산업 리서치", "거시경제", "부동산"];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const getSlug = (post) => post.id.replace(/\.md$/, "");
 const featured = posts[0];
