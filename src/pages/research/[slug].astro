@@ -163,4 +163,41 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     .toc-number{font-size:10px}
   }
 
+
+  /* Give the contents navigation a clearer, integrated sidebar */
+  @media(min-width:801px){
+    .body-layout{grid-template-columns:250px minmax(0,850px);gap:72px}
+    .toc{
+      width:250px;
+      padding:20px 18px;
+      gap:16px;
+      background:#efefeb;
+      border-left:2px solid #a48d64;
+      border-radius:2px;
+    }
+    .toc-label{
+      margin-bottom:2px;
+      color:#4a5356;
+      font-size:12px;
+      font-weight:500;
+      letter-spacing:1.1px;
+    }
+    .toc a{color:#394348;font-size:14px;line-height:1.75}
+    .toc a:hover{color:#8b7044}
+    .toc .toc-link{grid-template-columns:25px minmax(0,1fr);gap:8px}
+    .toc-number{color:#8b7653;font-size:11px}
+    .toc > a:first-of-type{color:#707a7d;font-size:12px}
+  }
+  @media(max-width:800px){
+    .toc{
+      padding:17px 18px;
+      gap:12px 16px;
+      background:#efefeb;
+      border-left:2px solid #a48d64;
+    }
+    .toc-label{color:#4a5356;font-weight:500}
+    .toc a{color:#394348}
+    .toc-number{color:#8b7653}
+  }
+
 </style>
