@@ -149,4 +149,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     .toc a{font-size:11px}
   }
 
+
+  /* Fine-tune reading text and table-of-contents hierarchy */
+  @media(min-width:801px){
+    .prose{font-size:18px;line-height:1.95}
+    .toc-label{font-size:12px}
+    .toc a{font-size:14px;line-height:1.8}
+    .toc-number{font-size:11px}
+  }
+  @media(max-width:800px){
+    .toc-label{font-size:11px}
+    .toc a{font-size:13px;line-height:1.7}
+    .toc-number{font-size:10px}
+  }
+
 </style>
