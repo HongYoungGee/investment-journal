@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("research");
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.md$/, "") },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{post.data.title} | Investment Journal</title>
+    <meta name="description" content={post.data.description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href={base + "/"}>INVESTMENT JOURNAL</a>
+        <a class="back" href={base + "/"}>← 모든 리서치</a>
+      </header>
+      <main>
+        <div class="article-head">
+          <div class="meta"><span>{post.data.category}</span><i></i><time>{post.data.date}</time>{post.data.ticker && <><i></i><span>{post.data.ticker}</span></>}</div>
+          <h1>{post.data.title}</h1>
+          <p class="dek">{post.data.description}</p>
+          {(post.data.price || post.data.change) && <div class="quote">
+            <div class="quote-label">REFERENCE PRICE <span>{post.data.date}</span></div>
+            <div class="quote-main"><strong>{post.data.price}</strong><span>{post.data.change}</span></div>
+            <div class="quote-foot">{post.data.ticker ? post.data.ticker : post.data.category} · 기준일 참고 정보</div>
+          </div>}
+        </div>
+        <div class="body-layout">
+          <aside class="toc">
+            <span class="toc-label">IN THIS NOTE</span>
+            <a href={base + "/"}>← 리서치 목록으로</a>
+            {post.data.tags?.map((tag) => <span class="toc-tag"># {tag}</span>)}
+          </aside>
+          <article class="prose"><Content /></article>
+        </div>
+      </main>
+      <footer><span>INVESTMENT JOURNAL</span><a href={base + "/"}>Back to research index ↗</a></footer>
+    </div>
+  </body>
+</html>
+<style>
+  :global(*){box-sizing:border-box}
+  :global(html){scroll-behavior:smooth}
+  :global(body){margin:0;background:#f7f7f5;color:#222a30;font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+  .shell{max-width:1200px;margin:0 auto;padding:0 48px}
+  .topbar{height:76px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e5e1}
+  .brand{font:500 11px "DM Mono",monospace;letter-spacing:1.3px}
+  .back{color:#707a80;font-size:11px}
+  .article-head{max-width:800px;margin:0 auto;padding:72px 0 50px}
+  .meta{display:flex;align-items:center;gap:12px;color:#828b8e;font:10px "DM Mono",monospace;letter-spacing:.4px}
+  .meta span:first-child{color:#927b52;font-family:"Noto Sans KR",sans-serif;font-weight:600}
+  .meta i{width:3px;height:3px;border-radius:50%;background:#b5b8b6}
+  h1{margin:22px 0 12px;font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;line-height:1.25;font-weight:600}
+  .dek{margin:0;color:#737d82;font-size:14px;line-height:1.8}
+  .quote{margin-top:34px;padding:22px 26px;background:#202f39;color:#fff;border-radius:4px}
+  .quote-label{display:flex;justify-content:space-between;color:#b5c0c3;font:9px "DM Mono",monospace;letter-spacing:1px}
+  .quote-main{display:flex;align-items:baseline;gap:16px;margin-top:9px}
+  .quote-main strong{font-size:34px;letter-spacing:-1px;font-weight:600}
+  .quote-main span{color:#f09a8b;font:500 15px "DM Mono",monospace}
+  .quote-foot{margin-top:6px;color:#b5c0c3;font-size:10px}
+  .body-layout{display:grid;grid-template-columns:180px minmax(0,720px);gap:70px;justify-content:center;align-items:start;padding:48px 0 100px;border-top:1px solid #e5e5e1}
+  .toc{position:sticky;top:28px;display:flex;flex-direction:column;gap:15px;padding-top:5px}
+  .toc-label{margin-bottom:5px;color:#9b8866;font:9px "DM Mono",monospace;letter-spacing:1px}
+  .toc a,.toc-tag{color:#81898d;font-size:10px;line-height:1.5}
+  .toc a:hover{color:#273943}
+  .prose{min-width:0;font-size:14px;line-height:1.95;color:#414a4f;overflow-wrap:anywhere}
+  .prose :global(h2){margin:58px 0 19px;padding-top:22px;border-top:1px solid #e7e7e3;color:#202a30;font-size:23px;letter-spacing:-.8px;line-height:1.4}
+  .prose :global(h3){margin:32px 0 12px;color:#26343b;font-size:17px;letter-spacing:-.4px}
+  .prose :global(p){margin:14px 0}
+  .prose :global(strong){color:#202a30;font-weight:700}
+  .prose :global(blockquote){margin:0 0 28px;padding:20px 23px;border-left:3px solid #a48d64;background:#eeeee9;color:#424b4f}
+  .prose :global(table){width:100%;margin:22px 0 28px;border-collapse:collapse;font-size:12px;line-height:1.65}
+  .prose :global(th){background:#edf0ef;color:#465158;font-weight:600;text-align:left}
+  .prose :global(th),.prose :global(td){padding:11px 13px;border-bottom:1px solid #e2e5e2}
+  .prose :global(ul),.prose :global(ol){padding-left:22px}
+  .prose :global(li){margin:7px 0;padding-left:3px}
+  .prose :global(hr){margin:45px 0;border:0;border-top:1px solid #e5e5e1}
+  .prose :global(a){color:#8b7044;text-decoration:underline;text-underline-offset:3px}
+  .prose :global(img){max-width:100%;height:auto}
+  footer{min-height:72px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e5e5e1;color:#939a9c;font-size:10px}
+  footer span{font:9px "DM Mono",monospace;letter-spacing:1px}
+  footer a{color:#68747a}
+  @media(max-width:800px){.shell{padding:0 22px}.article-head{padding:52px 0 36px}.body-layout{display:block;padding:30px 0 70px}.toc{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px 15px;margin-bottom:35px;padding:15px;background:#eeeee9}.toc-label{width:100%}.prose{font-size:13px}.prose :global(h2){font-size:20px;margin-top:45px}.quote{padding:19px}.quote-main strong{font-size:30px}}
+</style>
