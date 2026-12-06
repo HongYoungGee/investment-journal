@@ -105,4 +105,48 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   footer span{font:9px "DM Mono",monospace;letter-spacing:1px}
   footer a{color:#68747a}
   @media(max-width:800px){.shell{padding:0 22px}.article-head{padding:52px 0 36px}.body-layout{display:block;padding:30px 0 70px}.toc{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px 15px;margin-bottom:35px;padding:15px;background:#eeeee9}.toc-label{width:100%}.prose{font-size:13px}.prose :global(h2){font-size:20px;margin-top:45px}.quote{padding:19px}.quote-main strong{font-size:30px}}
+
+  /* Reading-first scale for research articles */
+  @media(min-width:801px){
+    .shell{max-width:1400px;padding:0 64px}
+    .topbar{height:88px}
+    .brand{font-size:13px}
+    .back{font-size:13px}
+    .article-head{max-width:940px;padding:86px 0 60px}
+    .meta{font-size:12px;gap:14px}
+    h1{font-size:clamp(42px,4.5vw,54px);letter-spacing:-2px}
+    .dek{font-size:17px;line-height:1.9}
+    .quote{margin-top:40px;padding:27px 32px}
+    .quote-label{font-size:11px}
+    .quote-main strong{font-size:40px}
+    .quote-main span{font-size:17px}
+    .quote-foot{font-size:12px}
+    .body-layout{grid-template-columns:220px minmax(0,850px);gap:88px;padding:58px 0 120px}
+    .toc{gap:18px;top:34px}
+    .toc-label{font-size:11px}
+    .toc a{font-size:12px;line-height:1.75}
+    .toc .toc-link{grid-template-columns:24px minmax(0,1fr);gap:9px}
+    .toc-number{font-size:10px}
+    .prose{font-size:19px;line-height:2.0}
+    .prose :global(h2){margin:68px 0 24px;padding-top:27px;font-size:29px;letter-spacing:-1px;line-height:1.45}
+    .prose :global(h3){margin:40px 0 16px;font-size:22px}
+    .prose :global(p){margin:19px 0}
+    .prose :global(blockquote){margin-bottom:34px;padding:25px 29px}
+    .prose :global(table){margin:28px 0 34px;font-size:15px;line-height:1.75}
+    .prose :global(th),.prose :global(td){padding:14px 16px}
+    .prose :global(li){margin:10px 0}
+    .prose :global(hr){margin:54px 0}
+    footer{min-height:86px;font-size:12px}
+    footer span{font-size:11px}
+  }
+  @media(max-width:800px){
+    .article-head h1{font-size:clamp(32px,7vw,42px)}
+    .dek{font-size:14px}
+    .prose{font-size:15px;line-height:1.9}
+    .prose :global(h2){font-size:22px}
+    .prose :global(h3){font-size:18px}
+    .prose :global(table){font-size:12px}
+    .toc a{font-size:11px}
+  }
+
 </style>
