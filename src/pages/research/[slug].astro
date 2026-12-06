@@ -10,7 +10,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((heading) => heading.depth === 2);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 <!doctype html>
@@ -45,7 +46,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           <aside class="toc">
             <span class="toc-label">IN THIS NOTE</span>
             <a href={base + "/"}>← 리서치 목록으로</a>
-            {post.data.tags?.map((tag) => <span class="toc-tag"># {tag}</span>)}
+            {tocHeadings.map((heading, index) => (
+              <a class="toc-link" href={`#${heading.slug}`}>
+                <span class="toc-number">{String(index + 1).padStart(2, "0")}</span>
+                <span>{heading.text}</span>
+              </a>
+            ))}
           </aside>
           <article class="prose"><Content /></article>
         </div>
@@ -77,8 +83,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   .body-layout{display:grid;grid-template-columns:180px minmax(0,720px);gap:70px;justify-content:center;align-items:start;padding:48px 0 100px;border-top:1px solid #e5e5e1}
   .toc{position:sticky;top:28px;display:flex;flex-direction:column;gap:15px;padding-top:5px}
   .toc-label{margin-bottom:5px;color:#9b8866;font:9px "DM Mono",monospace;letter-spacing:1px}
-  .toc a,.toc-tag{color:#81898d;font-size:10px;line-height:1.5}
+  .toc a{color:#81898d;font-size:10px;line-height:1.6}
   .toc a:hover{color:#273943}
+  .toc .toc-link{display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px;align-items:start}
+  .toc-number{color:#a48d64;font:9px "DM Mono",monospace;padding-top:2px}
   .prose{min-width:0;font-size:14px;line-height:1.95;color:#414a4f;overflow-wrap:anywhere}
   .prose :global(h2){margin:58px 0 19px;padding-top:22px;border-top:1px solid #e7e7e3;color:#202a30;font-size:23px;letter-spacing:-.8px;line-height:1.4}
   .prose :global(h3){margin:32px 0 12px;color:#26343b;font-size:17px;letter-spacing:-.4px}
