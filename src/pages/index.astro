@@ -205,4 +205,63 @@ const featured = posts[0];
   @media(max-width:720px){
     .shell{padding:0 22px}.topbar{height:70px}.hero{min-height:0;align-items:flex-start;flex-direction:column;gap:0;padding:55px 0 30px}.hero-copy{padding:0}.hero-index{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:30px;padding:15px 0 0;border-left:0;border-top:1px solid #dedfd9}.hero-index strong{grid-column:2;grid-row:1 / span 2;margin:0;font-size:34px}.index-label{align-self:end}.index-caption:last-child{grid-column:1}.index-rule{display:none}.featured{grid-template-columns:1fr}.featured-main{padding:24px}.featured-quote{padding:19px 24px;border-left:0;border-top:1px solid #43515a}.featured-quote strong{font-size:23px}.quote-bottom{margin-top:12px}.library-top{align-items:stretch;flex-direction:column}.search{width:100%}.library-controls{align-items:flex-start;gap:12px;flex-direction:column}.filters{gap:3px}.filter{padding:7px 9px;font-size:10px}.article{grid-template-columns:1fr 20px;gap:6px 12px;padding:17px 3px}.article-date{grid-column:1;grid-row:1}.article-copy{grid-column:1;grid-row:2}.article-arrow{grid-column:2;grid-row:1 / span 2}footer{align-items:flex-start;flex-direction:column;justify-content:center;padding:20px 0;gap:7px}footer p{margin:0}
   }
+
+  /* Larger desktop scale: avoid relying on browser zoom */
+  @media(min-width:721px){
+    .shell{max-width:1360px;padding:0 60px}
+    .topbar{height:90px}
+    .brand{font-size:13px}
+    .topbar nav{gap:36px}
+    .topbar nav a{font-size:13px}
+    .hero{min-height:420px;gap:52px}
+    .eyebrow{font-size:11px}
+    h1{font-size:clamp(46px,6.3vw,70px)}
+    .intro{font-size:15px}
+    .hero-index{width:230px;padding-left:32px}
+    .index-label,.index-caption{font-size:10px}
+    .hero-index strong{font-size:60px}
+    .featured-wrap{padding:50px 0 76px}
+    .section-kicker{font-size:10px}
+    .featured{min-height:230px;grid-template-columns:1fr 300px}
+    .featured-main{padding:34px 40px}
+    .feature-meta{font-size:11px}
+    .featured h2{font-size:29px}
+    .featured-main p{font-size:13px}
+    .read-link{font-size:10px}
+    .featured-quote{padding:32px}
+    .quote-label{font-size:10px}
+    .featured-quote strong{font-size:32px}
+    .quote-change{font-size:14px}
+    .quote-bottom{font-size:11px}
+    .library{padding-top:32px}
+    .library-top h2{font-size:30px}
+    .library-desc{font-size:13px}
+    .search{width:290px;height:44px}
+    .search input{font-size:13px}
+    .library-controls{margin-top:36px;padding-bottom:16px}
+    .filter{font-size:13px;padding:9px 15px}
+    .count{font-size:10px}
+    .article{grid-template-columns:145px 1fr 28px;min-height:128px;gap:24px;padding:22px 7px}
+    .article-date{font-size:11px}
+    .article-copy{gap:7px}
+    .article-category{font-size:11px}
+    .article-copy strong{font-size:18px}
+    .article-copy small{font-size:12px}
+    .article-arrow{font-size:19px}
+    .no-results{font-size:14px}
+    footer{min-height:96px}
+    .footer-brand{font-size:12px}
+    footer p{font-size:12px}
+    footer>span:last-child{font-size:10px}
+  }
+  @media(max-width:720px){
+    h1{font-size:clamp(40px,9vw,54px)}
+    .intro{font-size:14px}
+    .featured h2{font-size:23px}
+    .featured-main p{font-size:12px}
+    .library-top h2{font-size:25px}
+    .article-copy strong{font-size:15px}
+    .article-copy small{font-size:11px}
+  }
+
 </style>
